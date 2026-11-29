@@ -58,8 +58,8 @@ export const sl = {
   editLayout: 'Uredi mrežo',
   editLayoutTitle: 'Urejanje mreže',
   searchTitle: 'Iskanje priimkov',
-  rows: 'Vrstice',
-  cols: 'Stolpci',
+  rows: 'Vrstice', // lettered A, B, C … (max 15)
+  cols: 'Stolpci', // numbered 1, 2, 3 … (max 100)
   addOne: 'Dodaj',
   removeOne: 'Odstrani',
   editHint: 'Tapni nabiralnik, ki ni v uporabi.',

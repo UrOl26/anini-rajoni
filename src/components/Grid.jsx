@@ -55,7 +55,7 @@ function fitScale(rows, cols, availW, availH) {
     const sh = (availH - z.gh - z.gap * rows) / (CELL_H * rows);
     s = Math.min(1, sw, sh);
   }
-  return Math.max(0.05, s);
+  return Math.max(0.01, s);
 }
 
 /**
@@ -236,19 +236,26 @@ export function Grid({
   const level = s >= NAMES_MIN_SCALE ? 'z-full' : z.w >= LABEL_MIN_W ? 'z-label' : 'z-empty';
   const labelPx = Math.max(11, Math.min(18, 18 * s * 1.25));
 
+  // Very wide walls (up to 100 columns) zoomed out: cells get tiny, so the edge guides show only
+  // every 5th / 10th number (and every 2nd / 5th letter) instead of overlapping.
+  const colStep = z.w >= 20 ? 1 : z.w >= 7 ? 5 : 10;
+  const rowStep = z.h >= 14 ? 1 : z.h >= 7 ? 2 : 5;
+  const showCol = (c) => colStep === 1 || c === 0 || (c + 1) % colStep === 0;
+  const showRow = (r) => rowStep === 1 || r % rowStep === 0;
+
   const cells = [];
   cells.push(<span key="corner" />);
   for (let c = 0; c < layout.cols; c++) {
     cells.push(
       <span key={`gc${c}`} class="guide">
-        {c + 1}
+        {showCol(c) ? c + 1 : ''}
       </span>,
     );
   }
   for (let r = 0; r < layout.rows; r++) {
     cells.push(
       <span key={`gr${r}`} class="guide">
-        {rowLetter(r)}
+        {showRow(r) ? rowLetter(r) : ''}
       </span>,
     );
     for (let c = 0; c < layout.cols; c++) {
@@ -295,6 +302,8 @@ export function Grid({
     `--cell-h: ${z.h}px`,
     `--label-px: ${labelPx}px`,
     `--name-px: ${Math.max(12, 15 * s)}px`,
+    `--cell-r: ${Math.min(8, Math.max(1, z.w * 0.15))}px`,
+    `--guide-px: ${colStep === 1 ? 14 : 11}px`,
     `gap: ${z.gap}px`,
     `grid-template-columns: ${z.gw}px repeat(${layout.cols}, var(--cell-w))`,
     `grid-template-rows: ${z.gh}px repeat(${layout.rows}, var(--cell-h))`,

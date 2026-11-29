@@ -3,7 +3,7 @@ import { useState } from 'preact/hooks';
 import { sl } from '../i18n/sl.js';
 import { navigate, paths } from '../router.js';
 import { findLocation, saveLayout } from '../store.js';
-import { NEW_LAYOUT, MIN_SIZE, MAX_SIZE, resize, namedCellsOutside, cellLabel } from '../lib/layout.js';
+import { NEW_LAYOUT, MIN_SIZE, MAX_ROWS, MAX_COLS, resize, namedCellsOutside, cellLabel } from '../lib/layout.js';
 import { Grid } from '../components/Grid.jsx';
 import { TopBar, BottomBar, Stepper, Confirm, Sheet } from '../components/ui.jsx';
 
@@ -46,8 +46,8 @@ export function LayoutEditor({ locationId, isNew }) {
       <main class="content">
         <p style="font-weight:700;font-size:20px;margin-bottom:12px">{loc.address}</p>
         <div class="stepper-row">
-          <Stepper label={sl.rows} value={draft.rows} min={MIN_SIZE} max={MAX_SIZE} onChange={(r) => requestSize(r, draft.cols)} />
-          <Stepper label={sl.cols} value={draft.cols} min={MIN_SIZE} max={MAX_SIZE} onChange={(c) => requestSize(draft.rows, c)} />
+          <Stepper label={sl.rows} value={draft.rows} min={MIN_SIZE} max={MAX_ROWS} onChange={(r) => requestSize(r, draft.cols)} />
+          <Stepper label={sl.cols} value={draft.cols} min={MIN_SIZE} max={MAX_COLS} onChange={(c) => requestSize(draft.rows, c)} />
         </div>
         <p style="color:var(--text-2);font-size:16px;margin-bottom:8px">{sl.editHint}</p>
         <Grid layout={draft} mode="edit" onCellTap={toggle} zoomable />

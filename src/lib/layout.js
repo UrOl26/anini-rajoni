@@ -1,7 +1,10 @@
 // Helpers for a mailbox layout (NAVODILA 5.2, 5.3).
 
 export const MIN_SIZE = 1;
-export const MAX_SIZE = 20;
+// layout.rows = lines lettered A, B, C … (top to bottom); layout.cols = positions numbered 1, 2, 3 … (left to right).
+// Limits since Popravki 7: up to 15 rows (A–O) and 100 columns (1–100).
+export const MAX_ROWS = 15;
+export const MAX_COLS = 100;
 export const NEW_LAYOUT = { rows: 1, cols: 10, disabled: {}, names: {} };
 
 export const cellKey = (r, c) => `${r}-${c}`;
