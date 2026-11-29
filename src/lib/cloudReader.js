@@ -1,4 +1,4 @@
-// Reads family names from a mailbox label photo with Claude Haiku (Claude API).
+// Reads the people's names (first name + family name) from a mailbox label photo with Claude Haiku (Claude API).
 // The image is sent once for reading and is not stored by the app.
 // The API key lives only on Ana's phone (localStorage), never in the code.
 
@@ -65,13 +65,15 @@ export const needsActivation = () => !getApiKey() || isApiKeyBad();
 
 const SYSTEM_PROMPT = `You read name labels on residential mailboxes in Slovenia.
 The image shows one mailbox label (printed, handwritten, engraved or embossed metal, stickers, possibly faded or reflective).
-Return the FAMILY NAMES (surnames) on the label:
-- One item per family name, spelled exactly as on the label, with correct Slovenian/Balkan letters (č, š, ž, ć, đ). Write them in normal capitalisation (Novak, not NOVAK).
-- Keep hyphenated double surnames as one item ("Novak-Kranjc").
-- If a first name is given with the surname, return only the surname. "Ana in Marko Novak" → ["Novak"].
+Return the PEOPLE on the label, one item per person, as "First name Family name":
+- Spelled exactly as on the label, with correct Slovenian/Balkan letters (č, š, ž, ć, đ), in normal capitalisation (Marko Novak, not NOVAK MARKO).
+- Always write the first name first, even if the label shows the family name first ("NOVAK Marko" → "Marko Novak").
+- Several people sharing a family name become separate items: "Ana in Marko Novak" → ["Ana Novak", "Marko Novak"].
+- If only a family name is given, return just the family name: "Družina Novak" → ["Novak"].
+- Keep hyphenated double surnames together ("Ana Novak-Kranjc").
 - Leave out words such as "družina", "fam.", titles, apartment or house numbers, and company or advertising text.
 - At most 5 items.
-- If no family name is clearly readable, return an empty list. Never guess.`;
+- If no name is clearly readable, return an empty list. Never guess.`;
 
 const SCHEMA = {
   type: 'object',
@@ -161,20 +163,20 @@ const cleanList = (list, max) =>
     .filter(Boolean)
     .slice(0, max);
 
-/** Reads the family names on one mailbox label. Returns { names, ms, costUsd }. */
+/** Reads the people ("Marko Novak", or just "Novak") on one mailbox label. Returns { names, ms, costUsd }. */
 export async function readNames(base64Jpeg, apiKey, { signal } = {}) {
   const { result, ms, costUsd } = await ask(base64Jpeg, apiKey, {
     system: SYSTEM_PROMPT,
     schema: SCHEMA,
-    text: 'Which family names are on this mailbox label?',
+    text: 'Who is on this mailbox label?',
     signal,
   });
   return { names: cleanList(result.names, 5), ms, costUsd };
 }
 
 const LETTER_PROMPT = `You read the recipient on a letter or parcel in Slovenia.
-You get a list of family names that exist on this mailbox wall.
-- "matches": the names FROM THE LIST that are the recipient's family name. Use the list spelling exactly. Ignore differences in capital letters, č/š/ž and small misreadings. Empty if none fits.
+You get a list of the people on this mailbox wall ("First name Family name", or just "Family name").
+- "matches": the items FROM THE LIST that fit the recipient. Use the list spelling exactly. An item fits when its family name is the recipient's family name and, if both have a first name, the first names agree. Ignore differences in capital letters, word order, č/š/ž and small misreadings. Empty if none fits.
 - "words": every word on the envelope that could be the recipient's family name (not street, town, post code, sender, or words like "ga.", "g.", "družina"), spelled exactly with č, š, ž, in normal capitalisation. Most likely first. At most 8.`;
 
 const LETTER_SCHEMA = {

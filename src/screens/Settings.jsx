@@ -9,7 +9,7 @@ import { TopBar, Sheet, Confirm, toast } from '../components/ui.jsx';
 async function shareOrDownload(text) {
   const d = new Date();
   const pad = (n) => String(n).padStart(2, '0');
-  const name = `anini-rajoni-${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}.json`;
+  const name = `ANI-${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}.json`;
   const file = new File([text], name, { type: 'application/json' });
   // On the iPhone the share sheet lets Ana save to Files / iCloud Drive or send it.
   if (navigator.canShare?.({ files: [file] })) {

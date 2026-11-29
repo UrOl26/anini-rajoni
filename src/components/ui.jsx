@@ -42,7 +42,7 @@ export const Icon = {
 };
 
 // ---------- Bars ----------
-export function TopBar({ title, onBack, right, editing }) {
+export function TopBar({ title, subtitle, onBack, right, editing }) {
   return (
     <header class={`topbar${editing ? ' editing' : ''}`}>
       {onBack && (
@@ -50,7 +50,10 @@ export function TopBar({ title, onBack, right, editing }) {
           ‹ {sl.back}
         </button>
       )}
-      <h1>{title}</h1>
+      <div class="tb-titles">
+        <h1>{title}</h1>
+        {subtitle && <p class="tb-sub">{subtitle}</p>}
+      </div>
       {right}
     </header>
   );

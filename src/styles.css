@@ -1,4 +1,4 @@
-/* Anini Rajoni – styles follow claude/DESIGN.md */
+/* ANI – styles follow claude/DESIGN.md */
 @import '@fontsource/lato/400.css';
 @import '@fontsource/lato/700.css';
 
@@ -59,9 +59,18 @@ h1, h2, p { margin: 0; }
   background: var(--card);
   border-bottom: 1px solid #e5e7eb;
 }
-.topbar.editing { background: var(--primary-tint); }
+.topbar.editing { background: var(--primary); border-bottom-color: var(--primary); }
+.topbar.editing h1 { color: #fff; }
+.tb-titles { flex: 1; min-width: 0; padding: 4px 0; }
+.tb-sub {
+  padding: 0 8px;
+  font-size: 16px;
+  color: var(--text-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 .topbar h1 {
-  flex: 1;
   font-size: 22px;
   font-weight: 700;
   padding: 0 8px;

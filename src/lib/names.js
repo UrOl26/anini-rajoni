@@ -27,6 +27,12 @@ export function splitNames(text) {
 }
 
 /** Lowercase and strip č, š, ž etc., for comparing names. */
+/** Family name of a saved entry: the last word ("Marko Novak" → "Novak", "Novak" → "Novak"). */
+export function surnameOf(name) {
+  const words = String(name).trim().split(/\s+/);
+  return words[words.length - 1] || '';
+}
+
 export function normalizeName(text) {
   return text
     .normalize('NFD')

@@ -1,10 +1,10 @@
-# Anini Rajoni
+# ANI
 
 PWA for a postwoman: a map of each mailbox wall with the family names on it, so finding the right mailbox takes seconds. Interface in Slovenian.
 
 Live: https://urol26.github.io/anini-rajoni/
 
-Specs live in the claude.ai project "PWA Anini Rajoni" (`NAVODILA.md`, `DESIGN.md`, `DECISIONS.md`).
+Specs live in the claude.ai project "PWA Anini Rajoni" (`NAVODILA.md`, `DESIGN.md`, `DECISIONS.md`). The app itself is called **ANI** since 29. 11. 2026; the URL, repository name and stored data keys stay `anini-rajoni` so installed copies and saved data keep working.
 
 ## Development
 

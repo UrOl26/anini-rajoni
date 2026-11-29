@@ -11,7 +11,7 @@ export function plural(n, [one, two, few, many]) {
 }
 
 export const sl = {
-  appName: 'Anini Rajoni',
+  appName: 'ANI',
   back: 'Nazaj',
   save: 'Shrani',
   cancel: 'Prekliči',
@@ -33,7 +33,7 @@ export const sl = {
   locationsCount: (n) => `${n} ${plural(n, ['lokacija', 'lokaciji', 'lokacije', 'lokacij'])}`,
   mailboxesCount: (n) =>
     `${n} ${plural(n, ['nabiralnik', 'nabiralnika', 'nabiralniki', 'nabiralnikov'])}`,
-  noLayout: 'Ni razporeda',
+  noLayout: 'Ni mreže',
   addLocation: 'Dodaj lokacijo',
   address: 'Naslov',
   addressPlaceholder: 'npr. Celovška cesta 12, vhod A',
@@ -48,15 +48,16 @@ export const sl = {
   noLocations: 'V tem rajonu še ni lokacij.',
   noResults: 'Ni zadetkov',
   confirmDeleteLocation:
-    'Si prepričana, da želiš izbrisati? Izbrisan bo tudi razpored nabiralnikov in vsi priimki.',
+    'Si prepričana, da želiš izbrisati? Izbrisana bo tudi mreža nabiralnikov in vsi priimki.',
   confirmDeleteRoute:
     'Si prepričana, da želiš izbrisati? Izbrisane bodo tudi vse lokacije v tem rajonu.',
   dragHandle: 'Premakni',
 
   // 5.2 Layout
-  layout: 'Razpored nabiralnikov',
-  editLayout: 'Uredi razpored',
-  editLayoutTitle: 'Urejanje razporeda',
+  layout: 'Mreža nabiralnikov',
+  editLayout: 'Uredi mrežo',
+  editLayoutTitle: 'Urejanje mreže',
+  searchTitle: 'Iskanje priimkov',
   rows: 'Vrstice',
   cols: 'Stolpci',
   addOne: 'Dodaj',
@@ -90,7 +91,7 @@ export const sl = {
   errBusy: 'Strežnik je zaseden. Poskušam znova …',
   errOther: 'Branje ni uspelo. Poskušam znova …',
   familyName: 'Priimek',
-  familyNamePlaceholder: 'npr. Novak',
+  familyNamePlaceholder: 'npr. Marko Novak',
   torchOn: 'Prižgi svetilko',
   torchOff: 'Ugasni svetilko',
 
@@ -146,7 +147,7 @@ export const sl = {
   apiKeyPlaceholder: 'sk-ant-…',
   deleteKey: 'Izbriši ključ',
   backup: 'Varnostna kopija',
-  backupHint: 'Shrani kopijo vseh rajonov, razporedov in priimkov, npr. v Datoteke ali iCloud Drive.',
+  backupHint: 'Shrani kopijo vseh rajonov, mrež in priimkov, npr. v Datoteke ali iCloud Drive.',
   exportData: 'Izvozi',
   importData: 'Uvozi',
   lastBackup: (date) => `Zadnja varnostna kopija: ${date}`,
@@ -158,12 +159,12 @@ export const sl = {
   exported: 'Varnostna kopija je shranjena.',
   importHow: 'Kako uvozim podatke iz datoteke?',
   importMerge: 'Dodaj k obstoječim',
-  importMergeHint: 'Novi rajoni, lokacije in razporedi se dodajo. Obstoječi ostanejo, kot so.',
+  importMergeHint: 'Novi rajoni, lokacije in mreže se dodajo. Obstoječi ostanejo, kot so.',
   importReplaceAll: 'Zamenjaj vse',
   confirmImport: 'Si prepričana? Vsi trenutni podatki bodo izbrisani in zamenjani s podatki iz datoteke.',
   importReplace: 'Zamenjaj vse',
   importedMerge: (r, l, g) =>
-    `Dodano: ${r} ${plural(r, ['rajon', 'rajona', 'rajoni', 'rajonov'])}, ${l} ${plural(l, ['lokacija', 'lokaciji', 'lokacije', 'lokacij'])}, ${g} ${plural(g, ['razpored', 'razporeda', 'razporedi', 'razporedov'])}.`,
+    `Dodano: ${r} ${plural(r, ['rajon', 'rajona', 'rajoni', 'rajonov'])}, ${l} ${plural(l, ['lokacija', 'lokaciji', 'lokacije', 'lokacij'])}, ${g} ${plural(g, ['mreža', 'mreži', 'mreže', 'mrež'])}.`,
   imported: 'Podatki so uvoženi.',
   importFailed: 'Datoteke ni bilo mogoče prebrati.',
   storageWarning: 'Telefon lahko ob pomanjkanju prostora izbriše podatke. Redno delaj varnostne kopije.',

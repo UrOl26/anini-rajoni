@@ -5,6 +5,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { sl } from '../i18n/sl.js';
 import { cellKey, cellLabel, rowLetter, namesOf } from '../lib/layout.js';
+import { surnameOf } from '../lib/names.js';
 
 const reducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
@@ -278,7 +279,8 @@ export function Grid({
           {!disabled && level !== 'z-empty' && <span class="num">{n}</span>}
           {!disabled &&
             level === 'z-full' &&
-            names.map((name, i) => (
+            // Cells show family names only (each once); the full names are in the names sheet.
+            [...new Set(names.map(surnameOf))].map((name, i) => (
               <span key={i} class="name">
                 {name}
               </span>

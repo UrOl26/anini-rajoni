@@ -11,8 +11,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'favicon.ico', 'icons/apple-touch-icon.png'],
       manifest: {
-        name: 'Anini Rajoni',
-        short_name: 'Anini Rajoni',
+        name: 'ANI',
+        short_name: 'ANI',
         description: 'Kje je čigav nabiralnik.',
         lang: 'sl',
         start_url: '/anini-rajoni/',

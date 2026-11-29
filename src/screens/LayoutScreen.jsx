@@ -5,7 +5,7 @@ import { navigate, paths } from '../router.js';
 import { findLocation, setMailboxNames } from '../store.js';
 import { activeCells, namesOf } from '../lib/layout.js';
 import { matchesText } from '../lib/search.js';
-import { normalizeName } from '../lib/names.js';
+import { normalizeName, surnameOf } from '../lib/names.js';
 import { Grid } from '../components/Grid.jsx';
 import { TopBar, BottomBar, Icon, toast } from '../components/ui.jsx';
 import { NamesSheet, LearnSheet } from '../components/MailboxSheets.jsx';
@@ -38,7 +38,10 @@ export function LayoutScreen({ locationId }) {
     if (!searching) return [];
     if (picked) {
       const p = normalizeName(picked);
-      return cells.filter((cell) => namesOf(layout, cell.key).some((name) => normalizeName(name) === p));
+      // A picked family name finds everyone with it; a picked full name finds that person.
+      return cells.filter((cell) =>
+        namesOf(layout, cell.key).some((name) => normalizeName(name) === p || normalizeName(surnameOf(name)) === p),
+      );
     }
     return cells.filter((cell) => namesOf(layout, cell.key).some((name) => matchesText(q, name, EXACT)));
   }, [q, picked, layout]);
@@ -82,13 +85,16 @@ export function LayoutScreen({ locationId }) {
   /** The family name of a suggestion: the one in that mailbox that matches what was typed. */
   const suggestedName = (key) => {
     const names = namesOf(layout, key);
-    return names.find((name) => matchesText(q, name, EXACT)) ?? names[0];
+    const name = names.find((n) => matchesText(q, n, EXACT)) ?? names[0];
+    // Typed part of the family name → pick the family name (finds the whole family); else the person.
+    return matchesText(q, surnameOf(name), EXACT) ? surnameOf(name) : name;
   };
 
   return (
     <div class="screen">
       <TopBar
-        title={loc.address}
+        title={sl.searchTitle}
+        subtitle={loc.address}
         onBack={() => navigate(paths.route(loc.routeId))}
         right={
           <button
