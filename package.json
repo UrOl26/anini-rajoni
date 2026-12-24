@@ -17,7 +17,6 @@
   "homepage": "https://github.com/UrOl26/anini-rajoni#readme",
   "dependencies": {
     "@fontsource/lato": "^5.3.0",
-    "docx": "^9.20.0",
     "idb-keyval": "^6.3.0",
     "jsqr": "^1.4.0",
     "preact": "^11.2.0",

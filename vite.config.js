@@ -2,20 +2,6 @@ import { defineConfig } from 'vite';
 import preact from '@preact/preset-vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
-// vite-plugin-pwa links ANI's manifest on every page. The translator is its own app with its
-// own manifest, so that link has to go there, or it would install as ANI.
-const translatorOwnManifest = {
-  name: 'translator-own-manifest',
-  enforce: 'post',
-  transformIndexHtml: {
-    order: 'post',
-    handler: (html, ctx) =>
-      ctx.path.includes('prevajalnik')
-        ? html.replace('<link rel="manifest" href="/anini-rajoni/manifest.webmanifest">', '')
-        : html,
-  },
-};
-
 // Served from GitHub Pages at https://urol26.github.io/anini-rajoni/
 export default defineConfig({
   base: '/anini-rajoni/',
@@ -43,12 +29,11 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,woff2,svg,png,ico}'],
-        globIgnores: ['scan-test/**', 'assets/scanTest-*', 'aktivacija/**', 'assets/qrPage-*', 'prevajalnik/**', 'assets/translator-*', 'assets/word-*'],
+        globIgnores: ['scan-test/**', 'assets/scanTest-*', 'aktivacija/**', 'assets/qrPage-*'],
         navigateFallback: '/anini-rajoni/index.html',
-        navigateFallbackDenylist: [/scan-test/, /aktivacija/, /prevajalnik/],
+        navigateFallbackDenylist: [/scan-test/, /aktivacija/],
       },
     }),
-    translatorOwnManifest,
   ],
   build: {
     rollupOptions: {
@@ -56,7 +41,6 @@ export default defineConfig({
         main: 'index.html',
         scanTest: 'scan-test/index.html',
         qrPage: 'aktivacija/index.html',
-        translator: 'prevajalnik/index.html',
       },
     },
   },
