@@ -1,0 +1,53 @@
+/* Prevajalnik – on top of ANI's shared styles */
+.topbar { padding-left: max(8px, calc((100% - 720px) / 2 + 8px)); padding-right: max(8px, calc((100% - 720px) / 2 + 8px)); }
+.translator {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 20px 16px calc(32px + var(--safe-bottom));
+}
+.translator .field { margin: 0; }
+.translator h2 { font-size: 20px; margin-bottom: 8px; }
+.hint { font-size: 16px; color: var(--text-2); }
+
+select.input {
+  appearance: none;
+  font-family: inherit;
+  padding-right: 48px;
+  background: var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300022d' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center / 24px;
+  color: var(--text);
+}
+.sources { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.sources .btn { min-height: 88px; flex-direction: column; padding: 12px 8px; }
+.sources .btn svg { width: 28px; height: 28px; }
+:is(.btn, .icon-btn, select):focus-visible { outline: 3px solid var(--match); outline-offset: 2px; }
+
+.preview {
+  display: block;
+  max-width: 100%;
+  max-height: 240px;
+  margin: 0 auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.panel-card { padding: 16px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); }
+.key-actions { display: flex; gap: 8px; margin-top: 12px; }
+
+.result { line-height: 1.5; overflow-wrap: anywhere; user-select: text; -webkit-user-select: text; }
+.result > * { margin: 0 0 12px; white-space: pre-line; }
+.result > :last-child { margin-bottom: 0; }
+.result h3 { font-size: 20px; line-height: 1.3; }
+.result ul { padding-left: 24px; }
+
+.working { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 16px; color: var(--text-2); }
+.spinner { width: 24px; height: 24px; border: 3px solid var(--border); border-top-color: var(--primary); border-radius: 50%; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(1turn); } }
+
+.cam { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; background: var(--primary); }
+.cam video { flex: 1; min-height: 0; width: 100%; object-fit: contain; }
+.cam-msg { position: absolute; inset: 35% 24px auto; color: #fff; text-align: center; }
+.cam-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; max-width: 720px; margin: 0 auto; padding: 16px 16px calc(16px + var(--safe-bottom)); }
+.btn-shoot { border: 0; background: var(--match); color: var(--primary); }

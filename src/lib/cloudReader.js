@@ -96,8 +96,8 @@ export function canvasToJpegBase64(canvas, quality = 0.8) {
   return canvas.toDataURL('image/jpeg', quality).split(',')[1];
 }
 
-/** Sends one image with instructions and a JSON schema; returns { result, ms, costUsd }. */
-async function ask(base64Jpeg, apiKey, { system, schema, text, maxTokens = 200, signal }) {
+/** Sends one image with instructions and a JSON schema; returns { result, stopReason, ms, costUsd }. */
+export async function ask(base64Jpeg, apiKey, { system, schema, text, maxTokens = 200, signal }) {
   const t0 = performance.now();
   let res;
   try {
@@ -154,7 +154,7 @@ async function ask(base64Jpeg, apiKey, { system, schema, text, maxTokens = 200, 
   const u = data.usage ?? {};
   const costUsd =
     ((u.input_tokens ?? 0) * PRICE_IN + (u.output_tokens ?? 0) * PRICE_OUT) / 1_000_000;
-  return { result, ms, costUsd };
+  return { result, stopReason: data.stop_reason, ms, costUsd };
 }
 
 const cleanList = (list, max) =>

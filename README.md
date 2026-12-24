@@ -25,6 +25,7 @@ Pushing to `main` deploys to GitHub Pages (`.github/workflows/deploy.yml`).
 - `src/components/` – shared UI (cards, grid, sheets, camera)
 - `scan-test/` – standalone test page for cloud name reading
 - `aktivacija/` – page that turns an API key into an activation QR code (see below)
+- `prevajalnik/` – separate app: photo or screenshot → translation → Word (see below)
 - `icons-src/` – SVG sources for the app icons in `public/icons/`
 
 Reading text (names, letters, addresses) uses Claude Haiku via the Claude API, called from the phone. The API key is never in the code; it is stored only in that phone's localStorage.
@@ -38,6 +39,12 @@ Each person gets their own API key (one per person in the Claude Console, named 
 3. The app checks the key, saves it with the name and shows *Skener je aktiviran – Ana.* An invalid code is refused; without internet the key is saved and checked on the first scan.
 
 QR text format: `anini-rajoni:aktivacija?k=<API key>&n=<name>` (URL-encoded, `n` optional). Typing the key in *Nastavitve* still works as a fallback.
+
+## Prevajalnik (translator)
+
+A second, independent PWA at https://urol26.github.io/anini-rajoni/prevajalnik/ with its own manifest, icon and service worker (`public/prevajalnik/`). Take a photo, upload an image or paste a screenshot (Ctrl/Cmd + V); the text is translated into the chosen language straight away and *Izvozi v Word* makes a `.docx`.
+
+It uses the same Claude API key storage as ANI (`src/lib/cloudReader.js`). In one browser the key is shared; an iPhone home-screen app has its own storage, so the key is entered there once. Images go to the Claude API for translation and are not stored by the app. The Word file is made on the device.
 
 ## Import / backup file format
 
